@@ -1,0 +1,124 @@
+{
+  "context": {
+    "resource_type": "remote-arrays",
+    "name": "pureXXX"
+  },
+  "name": "Fleet:oracleDB",
+  "parameters": [],
+  "description": "",
+  "revision": 2,
+  "workload_type": "Oracle",
+  "placement_configurations": [
+    {
+      "name": "default-placement",
+      "targets": null,
+      "storage_class": {
+        "name": "flasharray-c",
+        "resource_type": "storage-classes"
+      },
+      "qos_configurations": []
+    }
+  ],
+  "qos_configurations": [],
+  "volume_configurations": [
+    {
+      "name": "reco0",
+      "count": "4",
+      "provisioned_size": "10737418240",
+      "placement_configurations": [
+        "default-placement"
+      ],
+      "snapshot_configurations": [
+        "Snap1d1w"
+      ],
+      "periodic_replication_configurations": [],
+      "naming_patterns": [
+        {
+          "template": "{{functions.left(workload.name, 25)}}-{{functions.left(workload.configuration.name, 25)}}-{{functions.pad_left(workload.configuration.index, 4)}}"
+        }
+      ]
+    },
+    {
+      "name": "redo0",
+      "count": "4",
+      "provisioned_size": "10737418240",
+      "placement_configurations": [
+        "default-placement"
+      ],
+      "snapshot_configurations": [
+        "Snap1d1w"
+      ],
+      "periodic_replication_configurations": [],
+      "naming_patterns": [
+        {
+          "template": "{{functions.left(workload.name, 25)}}-{{functions.left(workload.configuration.name, 25)}}-{{functions.pad_left(workload.configuration.index, 4)}}"
+        }
+      ]
+    },
+    {
+      "name": "u0",
+      "count": "1",
+      "provisioned_size": "161061273600",
+      "placement_configurations": [
+        "default-placement"
+      ],
+      "snapshot_configurations": [
+        "Snap1d1w"
+      ],
+      "periodic_replication_configurations": [],
+      "naming_patterns": [
+        {
+          "template": "{{functions.left(workload.name, 25)}}-{{functions.left(workload.configuration.name, 25)}}-{{functions.pad_left(workload.configuration.index, 4)}}"
+        }
+      ]
+    },
+    {
+      "name": "data0",
+      "count": "4",
+      "provisioned_size": "107374182400",
+      "placement_configurations": [
+        "default-placement"
+      ],
+      "snapshot_configurations": [
+        "Snap1d1w"
+      ],
+      "periodic_replication_configurations": [],
+      "naming_patterns": [
+        {
+          "template": "{{functions.left(workload.name, 25)}}-{{functions.left(workload.configuration.name, 25)}}-{{functions.pad_left(workload.configuration.index, 4)}}"
+        }
+      ]
+    }
+  ],
+  "snapshot_configurations": [
+    {
+      "name": "Snap1d1w",
+      "rules": [
+        {
+          "time_zone": "",
+          "suffix": "",
+          "client_name": [],
+          "keep_for": "604800000",
+          "every": "86400000",
+          "at": "7200000"
+        }
+      ],
+      "naming_patterns": [
+        {
+          "template": "{{functions.left(workload.name, 25)}}-{{functions.left(workload.configuration.name, 25)}}"
+        }
+      ],
+      "policy_action": "create_or_reuse"
+    }
+  ],
+  "periodic_replication_configurations": [],
+  "workload_tags": [],
+  "platform_features": [
+    "fa_block"
+  ],
+  "lifecycle_configurations": [],
+  "directory_configurations": [],
+  "bucket_configurations": [],
+  "export_configurations": null,
+  "quota_configurations": []
+}
